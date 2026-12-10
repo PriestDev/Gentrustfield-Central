@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 160 8% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 160 8% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 8% 15%;
+    --primary: 152 45% 22%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 145 20% 93%;
+    --secondary-foreground: 152 45% 20%;
+    --muted: 145 15% 94%;
+    --muted-foreground: 160 6% 42%;
+    --accent: 145 25% 91%;
+    --accent-foreground: 152 45% 18%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 152 45% 30%;
+    --warning: 38 92% 42%;
+    --border: 145 12% 88%;
+    --input: 145 12% 84%;
+    --ring: 152 45% 26%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
